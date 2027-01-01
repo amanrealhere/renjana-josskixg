@@ -590,13 +590,7 @@ object CoreHooks {
 
                     if (rewrittenPath != originalPath) {
                         // Replace the file's internal path
-                        val pathField = try {
-                            XposedHelpers.findField(File::class.java, "path")
-                        } catch (e: Exception) {
-                            val field = File::class.java.getDeclaredField("path")
-                            field.isAccessible = true
-                            field
-                        }
+                        val pathField = XposedHelpers.findField(File::class.java, "path")
 
                         pathField.set(file, rewrittenPath)
 
@@ -643,13 +637,7 @@ object CoreHooks {
                     )
 
                     if (rewrittenPath != originalPath) {
-                        val pathField = try {
-                            XposedHelpers.findField(File::class.java, "path")
-                        } catch (e: Exception) {
-                            val field = File::class.java.getDeclaredField("path")
-                            field.isAccessible = true
-                            field
-                        }
+                        val pathField = XposedHelpers.findField(File::class.java, "path")
                         pathField.set(file, rewrittenPath)
 
                         val parentDir = File(rewrittenPath).parentFile
